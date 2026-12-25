@@ -6,22 +6,16 @@ export default function NavBar() {
         >
             <h1 className="text-[24px] ">Quiz Time</h1>
 
-            <div className="flex gap-[15px]">
-                <a
-                    href="#"
-                >
+            <div className="flex gap-[25px]">
+                <a href="#">
                     Play
                 </a>
 
-                <a
-                    href="#"
-                >
+                <a href="#">
                     How it works
                 </a>
 
-                <a
-                    href="#footer"
-                >
+                <a href="#footer">
                     About
                 </a>
             </div>
