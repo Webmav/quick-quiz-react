@@ -1,17 +1,18 @@
 export default function NavBar() {
     return(
         <nav 
-            className="flex justify-between items-center bg-[rgb(40,27,90)]
-                font-semibold text-white w-full h-[62.5px] px-[60px] "
+            className="fixed flex justify-between items-center 
+                bg-[rgb(40,27,90)] font-semibold text-white w-full h-[62.5px] 
+                px-[60px] "
         >
             <h1 className="text-[24px] ">Quiz Time</h1>
 
             <div className="flex gap-[25px]">
-                <a href="#">
+                <a href="#hero">
                     Play
                 </a>
 
-                <a href="#">
+                <a href="#how-it-works">
                     How it works
                 </a>
 
