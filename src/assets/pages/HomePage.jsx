@@ -67,34 +67,39 @@ export default function HomePage() {
             </div>
 
 
+            <div className="bg-white min-h-[260px] px-[50px] py-[65px]">
+                <h1 className="font-semibold text-[24px] ">How it works</h1>
 
-
-
-
-
-
-            <div className="bg-white">
-                <h1>How it works</h1>
-
-                <ol className="list-decimal">
+                <ol className="flex justify-between gap-[48px] list-decimal pl-[17px] mt-[14px]">
                     <li>
-                        Add your details
-                        <p>Enter your name and email to begin.</p>
+                        <h2 className="font-semibold text-[19px]">Add your details</h2> 
+
+                        <h3 className="max-w-[250px] text-[14.5px] font-medium">Enter your name and email to begin.</h3>
                     </li>
 
                     <li>
-                        Answer five questions
-                        <p>Pick one answer, then move to the next.</p>
+                        <h2 className="font-semibold text-[19px]">Answer five questions</h2>
+
+                        <h3 className="max-w-[250px] text-[14.5px] font-medium">Pick one answer, then move to the next.</h3>
                     </li>
 
                     <li>
-                        See your score
-                        <p>Find out how you did and play again.</p>
+                        <h2 className="font-semibold text-[19px]">See your score</h2>
+
+                        <h3 className="max-w-[250px] text-[14.5px] font-medium">Find out how you did and play again.</h3>
                     </li>
                 </ol>
             </div>
 
-            <div>
+
+
+
+
+
+
+
+
+            <div className="min-h-[1000px]">
                 <h1>Ready to try?</h1>
 
                 <h3>It is short, free and works on any screen.</h3>
