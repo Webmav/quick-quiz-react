@@ -3,13 +3,13 @@ export default function HomePage() {
         <div className="pt-[93px] min-h-[650px] text-[rgb(40,27,90)]">
             <div 
                 id="hero" 
-                className="flex max-md:flex-col min-h-[475px] md:min-h-[685px] 
-                    md:justify-between items-center px-[15px] md:px-[50px]
-                     "
+                className="flex max-md:flex-col min-h-[475px] md:min-h-[655px] 
+                    md:justify-between items-center px-[15px] md:px-[50px] 
+                    md:mx-[135px] "
             >
                 <div className="flex flex-col max-md:items-center">
                     <h1 
-                        className="text-[38px] md:text-[75px] font-semibold 
+                        className="text-[38px] md:text-[80px] font-semibold 
                             max-w-[350px] leading-[40px] md:leading-[72.5px] 
                             pt-[15px]  "
                     >
@@ -17,7 +17,7 @@ export default function HomePage() {
                     </h1>
 
                     <h2 
-                        className="text-[16px] md:text-[20px] text-center
+                        className="text-[16px] md:text-[18px] text-start
                             max-md:mt-[10px] md:mt-[20px] max-w-[300px] 
                             md:max-w-[350px]"
                     >
@@ -28,7 +28,7 @@ export default function HomePage() {
 
                 <div 
                     className="flex flex-col gap-[2.5px] max-md:mt-[18px] w-[350px]
-                        md:w-[400px] h-[325px] md:h-[350px] border-2 
+                        md:w-[450px] h-[325px] md:h-[350px] border-2 
                         md:border-3 border-[rgb(40,27,90)] rounded-[22px] 
                         bg-white px-[22.5px] md:px-[37.5px] py-[12.5px] 
                         md:py-[27.5px]  shadow-[0.25rem_0.25rem_0rem_0rem_rgb(40,27,90)] 
@@ -74,8 +74,8 @@ export default function HomePage() {
 
             <div 
                 id="how-it-works"
-                className="bg-white max-md:h-[335px] md:min-h-[260px] px-[25px] 
-                    md:px-[50px] py-[25px]"
+                className="bg-white h-[335px] md:h-[240px] px-[25px] 
+                    md:px-[220px] py-[25px] md:py-[65px]"
             >
                 <h1 className="font-semibold text-[24px] ">How it works</h1>
 
@@ -89,7 +89,7 @@ export default function HomePage() {
                         </h2> 
 
                         <h3 
-                            className="md:max-w-[250px] text-[15.5px] md:text-[14.5px] 
+                            className=" text-[15.5px] md:text-[14.5px] 
                                 font-medium"
                         >
                             Enter your name and email to begin.
@@ -102,7 +102,7 @@ export default function HomePage() {
                         </h2>
 
                         <h3 
-                            className="md:max-w-[250px] text-[15.5px] md:text-[14.5px] 
+                            className=" text-[15.5px] md:text-[14.5px] 
                                 font-medium"
                         >
                             Pick one answer, then move to the next.
@@ -115,7 +115,7 @@ export default function HomePage() {
                         </h2>
 
                         <h3 
-                            className="md:max-w-[250px] text-[15.5px] md:text-[14.5px] 
+                            className=" text-[15.5px] md:text-[14.5px] 
                                 font-medium"
                         >
                             Find out how you did and play again.
@@ -143,8 +143,8 @@ export default function HomePage() {
                 <a 
                     href="#hero"
                     className="text-[16px] bg-[rgb(40,27,90)] px-8 py-3 
-                        text-white rounded-[12px] font-semibold w-full text-center
-                         "
+                        text-white rounded-[12px] font-semibold max-md:w-full 
+                        text-center"
                 >
                     Start the quiz
                 </a>
