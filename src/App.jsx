@@ -9,11 +9,15 @@ import { Analytics } from '@vercel/analytics/react'
 
 import HomePage from './assets/pages/HomePage'
 import MainLayout from './assets/layouts/MainLayout'
+import QuizPage from './assets/pages/QuizPage'
+import ScorePage from './assets/pages/ScorePage'
 
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path='/' element={<MainLayout />}>
       <Route path='/' element={<HomePage />} />
+      <Route path='/quiz-page' element={<QuizPage />} />
+      <Route path='/score-page' element={<ScorePage />} />
     </Route>
   )
 )

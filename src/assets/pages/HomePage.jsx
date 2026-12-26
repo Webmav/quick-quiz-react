@@ -1,17 +1,17 @@
 export default function HomePage() {
     return(
-        <div className="min-h-[650px] text-[rgb(40,27,90)]">
+        <div className="pt-[93px] min-h-[650px] text-[rgb(40,27,90)]">
             <div 
                 id="hero" 
-                className="flex max-md:flex-col min-h-[570px] md:min-h-[685px] 
-                    md:justify-between items-center md:px-[50px] max-md:pt-[110px]
+                className="flex max-md:flex-col min-h-[475px] md:min-h-[685px] 
+                    md:justify-between items-center px-[15px] md:px-[50px]
                      "
             >
                 <div className="flex flex-col max-md:items-center">
                     <h1 
                         className="text-[38px] md:text-[75px] font-semibold 
                             max-w-[350px] leading-[40px] md:leading-[72.5px] 
-                             "
+                            pt-[15px]  "
                     >
                         Test what you know
                     </h1>
