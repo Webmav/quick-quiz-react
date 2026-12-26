@@ -10,7 +10,7 @@ export default function NavBar() {
             ? (
                 <nav 
                     className="fixed flex max-md:flex-col items-start justify-between 
-                        items-center bg-[rgb(40,27,90)] font-semibold text-white 
+                        md:items-center bg-[rgb(40,27,90)] font-semibold text-white 
                         w-full h-[93px] md:h-[62.5px] px-[20px] max-md:py-[12px] 
                         max-md:pb-[20px] md:px-[60px] "
                 >
@@ -34,7 +34,7 @@ export default function NavBar() {
             : (
                 <nav 
                     className="fixed flex max-md:flex-col items-start justify-between 
-                        items-center bg-[rgb(40,27,90)] font-semibold text-white 
+                        md:items-center bg-[rgb(40,27,90)] font-semibold text-white 
                         w-full h-[93px] md:h-[62.5px] px-[20px] max-md:py-[12px] 
                         max-md:pb-[20px] md:px-[60px] "
                 >
