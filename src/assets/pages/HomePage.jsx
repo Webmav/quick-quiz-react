@@ -3,30 +3,36 @@ export default function HomePage() {
         <div className="min-h-[650px] text-[rgb(40,27,90)]">
             <div 
                 id="hero" 
-                className="flex min-h-[685px] justify-between items-center 
-                    px-[50px] "
+                className="flex max-md:flex-col min-h-[570px] md:min-h-[685px] 
+                    md:justify-between items-center md:px-[50px] max-md:pt-[110px]
+                     "
             >
-                <div>
+                <div className="flex flex-col max-md:items-center">
                     <h1 
-                        className="text-[75px] font-semibold max-w-[350px] 
-                            leading-[72.5px] "
+                        className="text-[38px] md:text-[75px] font-semibold 
+                            max-w-[350px] leading-[40px] md:leading-[72.5px] 
+                             "
                     >
                         Test what you know
                     </h1>
 
                     <h2 
-                        className="text-[20px] mt-[20px] max-w-[350px]"
+                        className="text-[16px] md:text-[20px] text-center
+                            max-md:mt-[10px] md:mt-[20px] max-w-[300px] 
+                            md:max-w-[350px]"
                     >
-                        Five quick questions. Add your details, pick your 
-                        answers and see your score.
+                        Five quick questions. Add your details, pick your answers 
+                        and see your score.
                     </h2>
                 </div>
 
                 <div 
-                    className="flex flex-col gap-[2.5px] w-[400px] h-[350px] 
-                        border-3 border-[rgb(40,27,90)] rounded-[22px] 
-                        bg-white px-[37.5px] py-[27.5px] 
-                        shadow-[0.5rem_0.5rem_0rem_0rem_rgb(40,27,90)] "
+                    className="flex flex-col gap-[2.5px] max-md:mt-[18px] w-[350px]
+                        md:w-[400px] h-[325px] md:h-[350px] border-2 
+                        md:border-3 border-[rgb(40,27,90)] rounded-[22px] 
+                        bg-white px-[22.5px] md:px-[37.5px] py-[12.5px] 
+                        md:py-[27.5px]  shadow-[0.25rem_0.25rem_0rem_0rem_rgb(40,27,90)] 
+                        md:shadow-[0.5rem_0.5rem_0rem_0rem_rgb(40,27,90)] "
                 >
                     <h1 className="font-semibold text-[24px] ">
                         Your details
@@ -68,13 +74,14 @@ export default function HomePage() {
 
             <div 
                 id="how-it-works"
-                className="bg-white min-h-[260px] px-[50px] py-[65px]"
+                className="bg-white max-md:h-[335px] md:min-h-[260px] px-[25px] 
+                    md:px-[50px] py-[25px]"
             >
                 <h1 className="font-semibold text-[24px] ">How it works</h1>
 
                 <ol 
-                    className="flex justify-between gap-[48px] list-decimal 
-                        pl-[17px] mt-[14px]"
+                    className="flex max-md:flex-col justify-between gap-[28px] 
+                        md:gap-[48px] list-decimal pl-[17px] mt-[14px]"
                 >
                     <li>
                         <h2 className="font-semibold text-[19px]">
@@ -82,7 +89,8 @@ export default function HomePage() {
                         </h2> 
 
                         <h3 
-                            className="max-w-[250px] text-[14.5px] font-medium"
+                            className="md:max-w-[250px] text-[15.5px] md:text-[14.5px] 
+                                font-medium"
                         >
                             Enter your name and email to begin.
                         </h3>
@@ -94,7 +102,8 @@ export default function HomePage() {
                         </h2>
 
                         <h3 
-                            className="max-w-[250px] text-[14.5px] font-medium"
+                            className="md:max-w-[250px] text-[15.5px] md:text-[14.5px] 
+                                font-medium"
                         >
                             Pick one answer, then move to the next.
                         </h3>
@@ -106,7 +115,8 @@ export default function HomePage() {
                         </h2>
 
                         <h3 
-                            className="max-w-[250px] text-[14.5px] font-medium"
+                            className="md:max-w-[250px] text-[15.5px] md:text-[14.5px] 
+                                font-medium"
                         >
                             Find out how you did and play again.
                         </h3>
@@ -116,7 +126,7 @@ export default function HomePage() {
 
             <div 
                 className="flex flex-col gap-[18px] justify-center items-center 
-                    min-h-[282px]"
+                    min-h-[217.5px] md:min-h-[282px] px-[20px]"
             >
                 <h1 
                     className="text-[24px] font-semibold"
@@ -133,7 +143,8 @@ export default function HomePage() {
                 <a 
                     href="#hero"
                     className="text-[16px] bg-[rgb(40,27,90)] px-8 py-3 
-                        text-white rounded-[12px] font-semibold"
+                        text-white rounded-[12px] font-semibold w-full text-center
+                         "
                 >
                     Start the quiz
                 </a>

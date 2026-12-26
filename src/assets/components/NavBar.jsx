@@ -1,13 +1,14 @@
 export default function NavBar() {
     return(
         <nav 
-            className="fixed flex justify-between items-center 
-                bg-[rgb(40,27,90)] font-semibold text-white w-full h-[62.5px] 
-                px-[60px] "
+            className="fixed flex max-md:flex-col items-start justify-between 
+                items-center bg-[rgb(40,27,90)] font-semibold text-white 
+                w-full h-[93px] md:h-[62.5px] px-[20px] max-md:py-[12px] 
+                max-md:pb-[20px] md:px-[60px] "
         >
-            <h1 className="text-[24px] ">Quiz Time</h1>
+            <h1 className="text-[18px] md:text-[24px] ">Quiz Time</h1>
 
-            <div className="flex gap-[25px]">
+            <div className="flex gap-[87.5px] md:gap-[25px]">
                 <a href="#hero">
                     Play
                 </a>
@@ -26,4 +27,3 @@ export default function NavBar() {
 
 //rgb(40,27,90)
 //rgb(227,220,252)
-//rgb(247,203,87)
