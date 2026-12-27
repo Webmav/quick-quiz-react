@@ -2,7 +2,6 @@ import { NavLink, useLocation } from 'react-router-dom'
 
 export default function NavBar() {
     const location = useLocation()
-    console.log(location.pathname)
 
     return(
         <>

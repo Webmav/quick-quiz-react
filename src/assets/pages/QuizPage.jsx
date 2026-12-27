@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useApplicant } from '../../App';
 
 export default function QuizPage() {
     const [answerOneClass, setAnswerOneClass] = useState("border-2")
@@ -6,7 +7,8 @@ export default function QuizPage() {
     const [answerThreeClass, setAnswerThreeClass] = useState("border-2")
     const [answerFourClass, setAnswerFourClass] = useState("border-2")
 
-
+    const { applicantId } = useApplicant()
+    console.log(applicantId)
 
     return(
         <div   

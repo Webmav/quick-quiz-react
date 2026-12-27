@@ -6,16 +6,27 @@ import {
 } from 'react-router-dom'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import { Analytics } from '@vercel/analytics/react'
+import { createContext, useContext, useState } from 'react'
 
 import HomePage from './assets/pages/HomePage'
 import MainLayout from './assets/layouts/MainLayout'
 import QuizPage from './assets/pages/QuizPage'
 import ScorePage from './assets/pages/ScorePage'
 
+//////////////
+//////////////
+const ApplicantContext = createContext(null)
+
+export function useApplicant() {
+  return useContext(ApplicantContext)
+} 
+//////////////
+//////////////
+
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path='/' element={<MainLayout />}>
-      <Route path='/' element={<HomePage />} />
+      <Route index element={<HomePage />} />
       <Route path='/quiz-page' element={<QuizPage />} />
       <Route path='/score-page' element={<ScorePage />} />
     </Route>
@@ -23,16 +34,27 @@ const router = createBrowserRouter(
 )
 
 export default function App() {
+  const [applicantId, setApplicantId] = useState()
+
+  function settingApplicantId(applicantId) {
+    setApplicantId(applicantId)
+    console.log(applicantId)
+  }
+  
   return (
     <>
-      <RouterProvider router={router} />
-      <SpeedInsights />
-      <Analytics />
+      <ApplicantContext.Provider value={{ applicantId, settingApplicantId }}>
+        <RouterProvider router={router} />
+        <SpeedInsights />
+        <Analytics />
+      </ApplicantContext.Provider>
     </>
   )
 }
 
-//Add footer style 
-//Add nav style
+
+
+
+
 //toast
 //json to card (questions)
