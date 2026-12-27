@@ -1,120 +1,88 @@
-import { useState } from 'react';
-import { useApplicant } from '../../App';
+import { useState, useEffect } from 'react';
+
+import { supabase } from '../../lib/supabase';
+import QuizCard from '../components/QuizPage/QuizCard';
+// import { useApplicant } from '../../App';
 
 export default function QuizPage() {
-    const [answerOneClass, setAnswerOneClass] = useState("border-2")
-    const [answerTwoClass, setAnswerTwoClass] = useState("border-2")
-    const [answerThreeClass, setAnswerThreeClass] = useState("border-2")
-    const [answerFourClass, setAnswerFourClass] = useState("border-2")
+    const [submits, setSubmits] = useState('')
+    const [score, setScore] = useState(0)
+    
+    function submittedArray( array ) {
+        if(submits == '') {
+            setSubmits(`${array}`)
+        } else {
+            setSubmits(submits+ `${array}`)
+        }
+    }
+    
+    useEffect(() => { read() }, [submits])
 
-    const { applicantId } = useApplicant()
-    console.log(applicantId)
+    function scored(numb) {
+        setScore(score + numb)
+        console.log(numb)
+        console.log(score + numb)
+    }
+
+
+
+
+    
+
+    const [one, setOne] = useState('')
+    const [two, setTwo] = useState('')
+    const [three, setThree] = useState('')
+    const [four, setFour] = useState('')
+    const [five, setFifth] = useState('')
+    const [six, setSix] = useState('')
+    const [seven, setSeven] = useState('')
+    const [eight, setEight] = useState('')
+    const [nine, setNine] = useState('')
+    const [ten, setTen] = useState('')
+
+    // const { applicantId } = useApplicant()
+    // console.log(applicantId)
+
+    async function read() {
+        const {data, error} = await supabase
+            .from("applicants")
+            .select("*")
+            .eq("id", 30)
+            .single()
+
+        setOne(data.one)
+        setTwo(data.two)
+        setThree(data.three)
+        setFour(data.four)
+        setFifth(data.five)
+        setSix(data.six)
+        setSeven(data.seven)
+        setEight(data.eight)
+        setNine(data.nine)
+        setTen(data.ten)
+    }
 
     return(
-        <div   
-            className="min-h-[757px] md:min-h-[711px] pt-[93px] text-[rgb(40,27,90)]
-                "
-        >
-            <div 
-                className="flex flex-col min-h-[462.5px] md:min-h-[400px] mx-[14px] 
-                    md:mx-[135px] my-[24px] md:my-[10px] px-[18px] md:px-[38px] 
-                    py-[14px] md:py-[28px] border-2 md:border-3 
-                    border-[rgb(40,27,90)] rounded-[16px] md:rounded-[22px] 
-                    shadow-[0.25rem_0.25rem_0rem_0rem_rgb(40,27,90)] 
-                    md:shadow-[0.5rem_0.5rem_0rem_0rem_rgb(40,27,90)]
-                    bg-white"
-            >
-                <h1 className="text-[18px] font-semibold">
-                    Question 2 of 5
-                </h1>
+        <div>
+            { submits == '' && (<QuizCard questionNumber={1} submitted={submittedArray} score={scored}/>) } 
 
-                <p className="text-[14px]">
-                    ++++++++++++++++======================
-                </p>
+            { (submits.split('').includes('1') && submits.length == 1) && (<QuizCard questionNumber={2} submitted={submittedArray} score={scored}/>) } 
+            
+            { (submits.split('').includes('2') && submits.length == 2) && (<QuizCard questionNumber={3} submitted={submittedArray} score={scored}/>) } 
 
-                <h2 
-                    className="text-[24px] md:text-[35px] font-semibold mt-[12px]
-                         "
-                >
-                    Sample question goes here?
-                </h2>
+            { (submits.split('').includes('3') && submits.length == 3) && (<QuizCard questionNumber={4} submitted={submittedArray} score={scored}/>) } 
 
-                <div className="grid md:grid-cols-2 my-[12px] gap-[12px]">
-                    <button
-                        className={`${answerOneClass} border-[rgb(40,27,90)] 
-                            text-[16px] rounded-[12px] text-start px-4 md:px-5 
-                            py-3 md:py-4`
-                        }
-                        onClick={() => {
-                            setAnswerOneClass("border-4 bg-[rgb(227,220,252)]")
-                            setAnswerTwoClass("border-2")
-                            setAnswerThreeClass("border-2")
-                            setAnswerFourClass("border-2")
-                        }}
-                    >
-                        Answer A
-                    </button>
+            { (submits.split('').includes('4') && submits.length == 4) && (<QuizCard questionNumber={5} submitted={submittedArray} score={scored}/>) } 
 
-                    <button
-                        className={`${answerTwoClass} border-[rgb(40,27,90)] 
-                            text-[16px] rounded-[12px] text-start px-4 md:px-5 
-                            py-3 md:py-4`
-                        }
-                        onClick={() => {
-                            setAnswerOneClass("border-2")
-                            setAnswerTwoClass("border-4 bg-[rgb(227,220,252)]")
-                            setAnswerThreeClass("border-2")
-                            setAnswerFourClass("border-2")
-                        }}
-                    >
-                        Answer B
-                    </button>
+            { (submits.split('').includes('5') && submits.length == 5) && (<QuizCard questionNumber={6} submitted={submittedArray} score={scored}/>) } 
 
-                    <button
-                        className={`${answerThreeClass} border-[rgb(40,27,90)] 
-                            text-[16px] rounded-[12px] text-start px-4 md:px-5 
-                            py-3 md:py-4`
-                        }
-                        onClick={() => {
-                            setAnswerOneClass("border-2")
-                            setAnswerTwoClass("border-2")
-                            setAnswerThreeClass("border-4 bg-[rgb(227,220,252)]")
-                            setAnswerFourClass("border-2")
-                        }}
-                    >
-                        Answer C
-                    </button>
+            { (submits.split('').includes('6') && submits.length == 6) && (<QuizCard questionNumber={7} submitted={submittedArray} score={scored}/>) } 
 
-                    <button
-                        className={`${answerFourClass} border-[rgb(40,27,90)] 
-                            text-[16px] rounded-[12px] text-start px-4 md:px-5 
-                            py-3 md:py-4`
-                        }
-                        onClick={() => {
-                            setAnswerOneClass("border-2")
-                            setAnswerTwoClass("border-2")
-                            setAnswerThreeClass("border-2")
-                            setAnswerFourClass("border-4 bg-[rgb(227,220,252)]")
-                        }}
-                    >
-                        Answer D
-                    </button>
-                </div>
+            { (submits.split('').includes('7') && submits.length == 7) && (<QuizCard questionNumber={8} submitted={submittedArray} score={scored}/>) } 
 
-                <button
-                    className="border-2 border-[rgb(40,27,90)] 
-                        active:bg-[rgb(227,220,252)] text-[16px] font-semibold 
-                        rounded-[12px] text-center px-4 py-3 mt-[10px]"
-                    onClick={() => {
-                        setAnswerOneClass("border-2")
-                        setAnswerTwoClass("border-2")
-                        setAnswerThreeClass("border-2")
-                        setAnswerFourClass("border-2")
-                    }}
-                >
-                    Next question
-                </button>
-            </div>
+            { (submits.split('').includes('8') && submits.length == 8) && (<QuizCard questionNumber={9} submitted={submittedArray} score={scored}/>) } 
+
+            { (submits.split('').includes('9') && submits.length == 9) && (<QuizCard questionNumber={10} submitted={submittedArray} score={scored}/>) } 
         </div>
     )
 }

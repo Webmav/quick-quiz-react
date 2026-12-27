@@ -1,0 +1,94 @@
+{
+    "questions":[
+        {
+            "questionNumber": "1",
+            "question": "What is the capital of India?",
+            "optionA": "Mumbai",
+            "optionB": "New Delhi",
+            "optionC": "Kolkata",
+            "optionD": "Chennai",
+            "correctAnswer": "New Delhi"
+        },
+        {
+            "questionNumber": "2",
+            "question": "What is the largest planet in our solar system?",
+            "optionA": "Earth",
+            "optionB": "Saturn",
+            "optionC": "Jupiter",
+            "optionD": "Neptune",
+            "correctAnswer": "Jupiter"
+        },
+        {
+            "questionNumber": "3",
+            "question": "What is the capital of France?",
+            "optionA": "Paris",
+            "optionB": "Berlin",
+            "optionC": "Madrid",
+            "optionD": "Rome",
+            "correctAnswer": "Paris"
+        },
+        {
+            "questionNumber": "4",
+            "question": "What color are emeralds?",
+            "optionA": "Blue",
+            "optionB": "Red",
+            "optionC": "Yellow",
+            "optionD": "Green",
+            "correctAnswer": "Green"
+        },
+        {
+            "questionNumber": "5",
+            "question": "How many days are in a leap year ?",
+            "optionA": "364",
+            "optionB": "365",
+            "optionC": "366",
+            "optionD": "367",
+            "correctAnswer": "366"
+        },
+        {
+            "questionNumber": "6",
+            "question": "Which planet is known as the Red Planet?",
+            "optionA": "Venus",
+            "optionB": "Mars",
+            "optionC": "Mercury",
+            "optionD": "Saturn",
+            "correctAnswer": "Mars"
+        },
+        {
+            "questionNumber": "7",
+            "question": "What is the largest ocean on Earth?",
+            "optionA": "Atlantic Ocean",
+            "optionB": "Indian Ocean",
+            "optionC": "Artic Ocean",
+            "optionD": "Pacific Ocean",
+            "correctAnswer": "Pacific Ocean"
+        },
+        {
+            "questionNumber": "8",
+            "question": "How many continents are there in the world?",
+            "optionA": "7",
+            "optionB": "6",
+            "optionC": "5",
+            "optionD": "8",
+            "correctAnswer": "7"
+        },
+        {
+            "questionNumber": "9",
+            "question": "What gas do plants absorb from the atmosphere?",
+            "optionA": "Oxygen",
+            "optionB": "Nitrogen",
+            "optionC": "Carbon Dioxide",
+            "optionD": "Hydrogen",
+            "correctAnswer": "Carbon Dioxide"
+        },
+        {
+            "questionNumber": "10",
+            "question": "Who wrote the play Romeo and Juliet?",
+            "optionA": "Charles Dickens",
+            "optionB": "William Shakespeare",
+            "optionC": "Mark Twain",
+            "optionD": "Jane Austen",
+            "correctAnswer": "William Shakespeare"
+        }
+    ]
+}

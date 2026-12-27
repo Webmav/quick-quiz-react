@@ -23,8 +23,6 @@ export default function Hero({ detailsSubmitted }) {
             email,
         }
 
-        console.log(newApplicant)
-
         setName("")
         setEmail("")
         detailsSubmitted(newApplicant)
