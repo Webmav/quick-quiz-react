@@ -1,11 +1,8 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 
 import { questions } from '../../../../json/question.json'
 
-export default function QuizCard({ questionNumber, submitted, score }) {
-    const navigate = useNavigate()
-
+export default function QuizCard({ questionNumber, submitted, submittedAnswer, score, quizFinished }) {
     const [answerOneClass, setAnswerOneClass] = useState("border-2")
     const [answerTwoClass, setAnswerTwoClass] = useState("border-2")
     const [answerThreeClass, setAnswerThreeClass] = useState("border-2")
@@ -20,13 +17,14 @@ export default function QuizCard({ questionNumber, submitted, score }) {
         setAnswerFourClass("border-2")
 
         submitted(questionNumber)
+        submittedAnswer(answer)
 
         if(answer == questions[questionNumber - 1].correctAnswer) {
             score(10)
         }
         
         if(questionNumber == '10') {
-            navigate("/score-page")
+            quizFinished(true)
         }
     }
 

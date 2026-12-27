@@ -1,4 +1,50 @@
+import { useState, useEffect } from  'react' 
+
+import { supabase } from "../../lib/supabase"
+import { useApplicant } from '../../App'
+import { questions } from '../../../json/question.json'
+
 export default function ScorePage() {
+    const { applicantId } = useApplicant()
+    const [score, setScore] = useState(0)
+
+    const [one, setOne] = useState('')
+    const [two, setTwo] = useState('')
+    const [three, setThree] = useState('')
+    const [four, setFour] = useState('')
+    const [five, setFive] = useState('')
+    const [six, setSix] = useState('')
+    const [seven, setSeven] = useState('')
+    const [eight, setEight] = useState('')
+    const [nine, setNine] = useState('')
+    const [ten, setTen] = useState('')
+
+    async function read() {
+        const {data, error} = await supabase
+            .from("applicants")
+            .select("*")
+            .eq("id", applicantId)
+            .single()
+
+        console.log(data.score)
+        setScore(data.score)
+
+        setOne(data.one)
+        setTwo(data.two)
+        setThree(data.three)
+        setFour(data.four)
+        setFive(data.five)
+        setSix(data.six)
+        setSeven(data.seven)
+        setEight(data.eight)
+        setNine(data.nine)
+        setTen(data.ten)
+    }
+    
+    useEffect(() => {
+        read()
+    }, [])
+
     return(
         <div 
             className="min-h-[757px] pt-[93px] text-[rgb(40,27,90)] 
@@ -17,13 +63,29 @@ export default function ScorePage() {
                 </h1>
 
                 <img    
-                    src="//local" 
+                    src="/imga.png" 
                     alt="score"
                     className="w-[175px] md:w-[200px] h-[175px] md:h-[200px] 
                         border"    
                 />
 
-                <h2>You got four questions right.</h2>
+                <h2>
+                    You got 
+                        { 
+                            ( (score > 90) && ' 10 ' ) ||
+                            ( (score > 80) && ' 9 ' ) || 
+                            ( (score > 70) && ' 8 ' ) || 
+                            ( (score > 60) && ' 7 ' ) || 
+                            ( (score > 50) && ' 6 ' ) || 
+                            ( (score > 40) && ' 5 ' ) || 
+                            ( (score > 30) && ' 4 ' ) || 
+                            ( (score > 20) && ' 3 ' ) || 
+                            ( (score > 10) && ' 2 ' ) || 
+                            ( (score > 0) && ' 1 ' ) || 
+                            ( (score == 0) && ' 0 ' ) 
+                        } 
+                    questions right.
+                </h2>
 
                 <div 
                     className="flex flex-col gap-[10px] mt-[12px] md:mt-[24px] 
@@ -32,7 +94,7 @@ export default function ScorePage() {
                     <div className="flex justify-between">
                         <h3 className="text-[15px] font-medium">Question 1</h3>
 
-                        <h3 className="text-[15px] font-semibold">Correct</h3>
+                        <h3 className="text-[15px] font-semibold"> { (one == questions[0].correctAnswer) ? 'Correct' : 'Wrong'} </h3>
                     </div>
 
                     <hr className="text-gray-200"/>
@@ -40,7 +102,7 @@ export default function ScorePage() {
                     <div className="flex justify-between">
                         <h3 className="text-[15px] font-medium">Question 2</h3>
 
-                        <h3 className="text-[15px] font-semibold">Correct</h3>
+                        <h3 className="text-[15px] font-semibold"> { (two == questions[1].correctAnswer) ? 'Correct' : 'Wrong'} </h3>
                     </div>
 
                     <hr className="text-gray-200"/>
@@ -48,7 +110,7 @@ export default function ScorePage() {
                     <div className="flex justify-between">
                         <h3 className="text-[15px] font-medium">Question 3</h3>
 
-                        <h3 className="text-[15px] font-semibold">Wrong</h3>
+                        <h3 className="text-[15px] font-semibold"> { (three == questions[2].correctAnswer) ? 'Correct' : 'Wrong'} </h3>
                     </div>
 
                     <hr className="text-gray-200"/>
@@ -56,7 +118,7 @@ export default function ScorePage() {
                     <div className="flex justify-between">
                         <h3 className="text-[15px] font-medium">Question 4</h3>
 
-                        <h3 className="text-[15px] font-semibold">Correct</h3>
+                        <h3 className="text-[15px] font-semibold"> { (four == questions[3].correctAnswer) ? 'Correct' : 'Wrong'} </h3>
                     </div>
 
                     <hr className="text-gray-200"/>
@@ -64,7 +126,47 @@ export default function ScorePage() {
                     <div className="flex justify-between">
                         <h3 className="text-[15px] font-medium">Question 5</h3>
 
-                        <h3 className="text-[15px] font-semibold">Correct</h3>
+                        <h3 className="text-[15px] font-semibold"> { (five == questions[4].correctAnswer) ? 'Correct' : 'Wrong'} </h3>
+                    </div>
+
+                    <hr className="text-gray-200"/>
+
+                    <div className="flex justify-between">
+                        <h3 className="text-[15px] font-medium">Question 6</h3>
+
+                        <h3 className="text-[15px] font-semibold"> { (six == questions[5].correctAnswer) ? 'Correct' : 'Wrong'} </h3>
+                    </div>
+
+                    <hr className="text-gray-200"/>
+
+                    <div className="flex justify-between">
+                        <h3 className="text-[15px] font-medium">Question 7</h3>
+
+                        <h3 className="text-[15px] font-semibold"> { (seven == questions[6].correctAnswer) ? 'Correct' : 'Wrong'} </h3>
+                    </div>
+
+                    <hr className="text-gray-200"/>
+
+                    <div className="flex justify-between">
+                        <h3 className="text-[15px] font-medium">Question 8</h3>
+
+                        <h3 className="text-[15px] font-semibold"> { (eight == questions[7].correctAnswer) ? 'Correct' : 'Wrong'} </h3>
+                    </div>
+
+                    <hr className="text-gray-200"/>
+
+                    <div className="flex justify-between">
+                        <h3 className="text-[15px] font-medium">Question 9</h3>
+
+                        <h3 className="text-[15px] font-semibold"> { (nine == questions[8].correctAnswer) ? 'Correct' : 'Wrong'} </h3>
+                    </div>
+
+                    <hr className="text-gray-200"/>
+
+                    <div className="flex justify-between">
+                        <h3 className="text-[15px] font-medium">Question 10</h3>
+
+                        <h3 className="text-[15px] font-semibold"> { (ten == questions[9].correctAnswer) ? 'Correct' : 'Wrong'} </h3>
                     </div>
 
                     <hr className="text-gray-200"/>

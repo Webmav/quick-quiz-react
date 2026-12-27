@@ -38,7 +38,6 @@ export default function App() {
 
   function settingApplicantId(applicantId) {
     setApplicantId(applicantId)
-    console.log(applicantId)
   }
   
   return (
