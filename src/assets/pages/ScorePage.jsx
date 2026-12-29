@@ -1,5 +1,6 @@
 import { useState, useEffect } from  'react' 
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify'
 
 import { supabase } from "../../lib/supabase"
 import { useApplicant } from '../../App'
@@ -28,8 +29,10 @@ export default function ScorePage() {
             .select("*")
             .eq("id", applicantId)
             .single()
+        if(error) {
+            toast.error("Could not get score due to", error.message)
+        }
 
-        console.log(data.score)
         setScore(data.score)
 
         setOne(data.one)
