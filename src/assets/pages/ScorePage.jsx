@@ -1,10 +1,13 @@
 import { useState, useEffect } from  'react' 
+import { useNavigate } from 'react-router-dom';
 
 import { supabase } from "../../lib/supabase"
 import { useApplicant } from '../../App'
 import { questions } from '../../../json/question.json'
 
 export default function ScorePage() {
+    const navigate = useNavigate()
+
     const { applicantId } = useApplicant()
     const [score, setScore] = useState(0)
 
@@ -181,6 +184,7 @@ export default function ScorePage() {
                             py-3 font-semibold rounded-[12px] 
                             hover:bg-[rgb(40,27,90)] active:bg-[rgb(40,27,90)] 
                             hover:text-white active:text-white "
+                        onClick={() => {navigate("/quiz-page")}}
                     >
                         Play again
                     </button>
@@ -190,6 +194,7 @@ export default function ScorePage() {
                             w-full py-3 font-semibold rounded-[12px] 
                             hover:bg-[rgb(40,27,90)] active:bg-[rgb(40,27,90)] 
                             hover:text-white active:text-white "
+                        onClick={() => {navigate("/")}}
                     >
                         Back to home
                     </button>

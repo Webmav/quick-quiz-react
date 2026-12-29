@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom'
 
 import { supabase } from '../../lib/supabase';
@@ -20,7 +20,7 @@ export default function QuizPage() {
     const [seven, setSeven] = useState('')
     const [eight, setEight] = useState('')
     const [nine, setNine] = useState('')
-    const [ten, setTen] = useState('')
+    // const [ten, setTen] = useState('')
     let tenn;
 
     function submittedArray( array ) {
@@ -30,27 +30,6 @@ export default function QuizPage() {
             setSubmits(submits+ `${array}`)
         }
     }
-
-    // async function read() {
-    //     const {data, error} = await supabase
-    //         .from("applicants")
-    //         .select("*")
-    //         .eq("id", 1002)
-    //         .single()
-
-    //     setOne(data.one)
-    //     setTwo(data.two)
-    //     setThree(data.three)
-    //     setFour(data.four)
-    //     setFifth(data.five)
-    //     setSix(data.six)
-    //     setSeven(data.seven)
-    //     setEight(data.eight)
-    //     setNine(data.nine)
-    //     setTen(data.ten)
-    // }
-    
-    // useEffect(() => { read() }, [submits])
 
     function answers(ans) {
         if(submits == '') {
@@ -72,7 +51,7 @@ export default function QuizPage() {
         } else if(submits.split('').includes('8') && submits.length == 8) {
             setNine(ans)
         } else if(submits.split('').includes('9') && submits.length == 9) {
-            setTen(ans)
+            // setTen(ans)
             tenn = ans
         }
     }
@@ -101,7 +80,6 @@ export default function QuizPage() {
                 .eq("id", applicantId)
                 .select('*')
         }
-
         navigate("/score-page")
     }
 

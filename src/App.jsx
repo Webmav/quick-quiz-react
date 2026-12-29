@@ -13,15 +13,14 @@ import MainLayout from './assets/layouts/MainLayout'
 import QuizPage from './assets/pages/QuizPage'
 import ScorePage from './assets/pages/ScorePage'
 
-//////////////
-//////////////
+
+//////////////<<
 const ApplicantContext = createContext(null)
 
 export function useApplicant() {
   return useContext(ApplicantContext)
 } 
-//////////////
-//////////////
+//////////////^^
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -52,8 +51,4 @@ export default function App() {
 }
 
 
-
-
-
 //toast
-//json to card (questions)
