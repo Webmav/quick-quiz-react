@@ -1,5 +1,6 @@
 import { useApplicant } from '../../App'
 import { supabase } from '../../lib/supabase'
+import { toast } from 'react-toastify'
 
 import Hero from '../components/HomePage/Hero';
 
@@ -12,9 +13,11 @@ export default function HomePage() {
             .insert(newApplicant)
             .select()
             .single()
+        toast.success("New applicant created successfully")
 
         if(error) {
             console.error("Could not save applicant : ", error.message)
+            toast.error(`Could not save applicant`, error.message)
             return
         }
 

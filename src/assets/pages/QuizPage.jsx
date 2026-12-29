@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
 
 import { supabase } from '../../lib/supabase';
 import QuizCard from '../components/QuizPage/QuizCard';
@@ -8,6 +9,7 @@ import { useApplicant } from '../../App';
 export default function QuizPage() {
     const [submits, setSubmits] = useState('')
     const [score, setScore] = useState(0)
+    
     const { applicantId } = useApplicant()
     const navigate = useNavigate()
     
@@ -62,6 +64,8 @@ export default function QuizPage() {
 
     async function finished(x, lastAns = tenn, lastScore = score) {
         if(x == true) {
+            toast.success("Quiz finished")
+
             const { data, error } = await supabase
                 .from("applicants")
                 .update({
@@ -79,8 +83,11 @@ export default function QuizPage() {
                 })
                 .eq("id", applicantId)
                 .select('*')
+
+            navigate("/score-page")
+        } else {
+            toast.error("Error in finishing quiz")
         }
-        navigate("/score-page")
     }
 
     return(

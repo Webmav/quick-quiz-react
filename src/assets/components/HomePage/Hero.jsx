@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
 
 export default function Hero({ detailsSubmitted }) {
     const [name, setName] = useState("")
@@ -11,21 +12,22 @@ export default function Hero({ detailsSubmitted }) {
 
     function buttonClicked() {
         if(!name || !email) {
-            alert("Please enter name and email to continue")
+            toast.warning("Please enter name and email to continue")
             return;
         } else if(!emailRegex.test(email)) {
-            alert("Please enter a valid email")
+            toast.warning("Please enter a valid email")
             return;
         }
-
+        
         const newApplicant = {
             name,
             email,
         }
-
+        
         setName("")
         setEmail("")
         detailsSubmitted(newApplicant)
+        
         navigate("/quiz-page")
     }
 

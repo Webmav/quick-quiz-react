@@ -7,6 +7,7 @@ import {
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import { Analytics } from '@vercel/analytics/react'
 import { createContext, useContext, useState } from 'react'
+import { ToastContainer } from 'react-toastify';
 
 import HomePage from './assets/pages/HomePage'
 import MainLayout from './assets/layouts/MainLayout'
@@ -46,6 +47,7 @@ export default function App() {
         <SpeedInsights />
         <Analytics />
       </ApplicantContext.Provider>
+      <ToastContainer position="top-right" autoClose="2000" />
     </>
   )
 }
