@@ -64,7 +64,7 @@ export default function QuizPage() {
 
     async function finished(x, lastAns = tenn, lastScore = score) {
         if(x == true) {
-            toast.success("Quiz finished")
+            toast.success("Quiz completed succesfull")
 
             const { data, error } = await supabase
                 .from("applicants")
